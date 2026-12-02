@@ -1,4 +1,5 @@
-cmake_minimum_required(VERSION 3.0)
+cmake_minimum_required(VERSION 3.15)
+project(VBAPexternals)
 
 # Fetch the correct verion of the max-api
 message(STATUS "Updating Git Submodules")
@@ -7,6 +8,7 @@ execute_process(
 	WORKING_DIRECTORY	"${CMAKE_CURRENT_SOURCE_DIR}"
 )
 
+set(CMAKE_OSX_ARCHITECTURES "x86_64;arm64")
 
 # Misc setup and subroutines
 include(${CMAKE_CURRENT_SOURCE_DIR}/source/max-api/script/max-package.cmake)
